@@ -11,7 +11,7 @@ terraform {
 resource "aws_cloudformation_stack" "oe_patterns_wordpress" {
   name = var.stack_name
 
-  template_url = "https://awsmp-cft-053155443450-1579814207723.s3.us-east-1.amazonaws.com/890b8492-946a-4d94-9aaa-d7a4ff600dff/890b8492-946a-4d94-9aaa-d7a4ff600dff/template.yaml"
+  template_url = "https://awsmp-cft-360312772214-1782838185296.s3.us-east-1.amazonaws.com/bf8d669b-f16f-4af0-bd8c-2b653d04d1e9/template.yaml"
 
   capabilities = ["CAPABILITY_NAMED_IAM"]
 
