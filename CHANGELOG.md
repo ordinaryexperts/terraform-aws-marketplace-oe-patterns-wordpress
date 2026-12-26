@@ -1,5 +1,13 @@
 # Unreleased
 
+# 3.2.0
+
+* Update to OE WordPress Pattern version 3.2.0 - WordPress 7.2 for new deployments (was 7.0.2)
+* The pattern AMI is now Debian 13 (trixie) / PHP 8.4 instead of Ubuntu 22.04 / PHP 8.1; the SSH user for `asg_key_name` is now `admin` (was `ubuntu`). SFTP access for the `wordpress` user is unchanged. Check plugins and themes for PHP 8.4 support before updating a stack.
+* The Aurora MySQL engine moves from 3.04.2 to 3.10.6 LTS (in-place upgrade on stack update; plan a maintenance window)
+* No module variable or output changes (the template only renames its AMI parameter to `AsgAmiIdv320`, which the module leaves at its default); `template_url` updated to the new Marketplace-hosted version
+* Tests: use the current test-account ACM certificate
+
 # 3.1.0
 
 * Update to OE WordPress Pattern version 3.1.0 - WordPress 7.0.2 (was 6.9.4). No CloudFormation parameter changes; `template_url` updated to the new Marketplace-hosted version.
