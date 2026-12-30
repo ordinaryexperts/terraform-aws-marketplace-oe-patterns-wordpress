@@ -1,5 +1,10 @@
 # Unreleased
 
+# 3.2.2
+
+* Update to OE WordPress Pattern version 3.2.2 - the ALB health check uses a new `/elb-check` script in the AMI, and instances signal CloudFormation only after it answers 200. See the pattern repo CHANGELOG for details. Updating an existing stack replaces the instances (brief 502s possible for about 2 minutes).
+* No module variable or output changes (the template only renames its AMI parameter to `AsgAmiIdv322`, which the module leaves at its default); `template_url` updated to the new Marketplace-hosted version
+
 # 3.2.1
 
 * Update to OE WordPress Pattern version 3.2.1 - secret-file permissions on the instance (applied when instances are replaced), oe-patterns-cdk-common 4.11.0 (the ASG system log group now keeps logs for 90 days instead of 2 years) and a rebuilt Debian 13 AMI. WordPress 7.2 is unchanged. See the pattern repo CHANGELOG for details; `connect-to-db` now needs `sudo`.
