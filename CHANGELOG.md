@@ -1,5 +1,12 @@
 # Unreleased
 
+# 3.3.0
+
+* Update to OE WordPress Pattern version 3.3.0 - security fix: a new stack no longer serves the public WordPress installer (`/wp-admin/install.php`). Before, whoever opened the site first could create the administrator account and take over the site. The instance now installs WordPress at first boot, before Apache starts. The administrator login is the `username` (`admin`) and `password` keys of the `<stack name>/wordpress/secret` secret in AWS Secrets Manager. See the pattern repo CHANGELOG for details.
+* Updating an existing stack replaces the instances (rolling update). Sites that are already installed keep their content and passwords; nothing is reinstalled.
+* Deleting the stack now schedules the `<stack name>/instance/credentials` secret for deletion with a 7-day recovery window (it used to be left behind).
+* No module variable or output changes (the template only renames its AMI parameter to `AsgAmiIdv330`, which the module leaves at its default); `template_url` updated to the new Marketplace-hosted version
+
 # 3.2.2
 
 * Update to OE WordPress Pattern version 3.2.2 - the ALB health check uses a new `/elb-check` script in the AMI, and instances signal CloudFormation only after it answers 200. See the pattern repo CHANGELOG for details. Updating an existing stack replaces the instances (brief 502s possible for about 2 minutes).
